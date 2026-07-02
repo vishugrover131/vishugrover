@@ -16,7 +16,7 @@ import {
 import { useAuthStore } from "@/store/authStore";
 import { colors, fontSizes, spacing } from "@/theme";
 import type { GamePromptResponse, MatchRow, RevealChoice } from "@/types/database";
-import { PROMPTS_BY_TILE } from "@/game/snakeLadder";
+import { PROMPT_DEFINITIONS_BY_KEY } from "@/game/snakeLadder";
 
 const POLL_INTERVAL_MS = 3000;
 
@@ -143,7 +143,7 @@ export default function RevealScreen() {
           {prompts.map((response) => (
             <View key={response.id} style={styles.promptRow}>
               <Text style={styles.promptQuestion}>
-                {PROMPTS_BY_TILE[response.prompt_key as unknown as 20]?.question ?? response.prompt_key}
+                {PROMPT_DEFINITIONS_BY_KEY[response.prompt_key]?.question ?? response.prompt_key}
               </Text>
               <Text style={styles.promptAnswer}>
                 {response.profile_id === myProfileId ? "You" : "They"} answered: {response.response}
