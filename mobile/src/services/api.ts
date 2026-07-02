@@ -391,7 +391,21 @@ export async function ensureMatchForSession(
     .insert({ game_session_id: gameSessionId, user_a: userA, user_b: userB })
     .select("*")
     .single();
-  if (createErr) throw createErr;
+
+  if (createErr) {
+    // 23505 = unique_violation: the other participant's client won the race
+    // to create this session's match row first. Re-fetch instead of failing.
+    if (createErr.code === "23505") {
+      const { data: raceWinner, error: refetchErr } = await supabase
+        .from("matches")
+        .select("*")
+        .eq("game_session_id", gameSessionId)
+        .single();
+      if (refetchErr) throw refetchErr;
+      return raceWinner as MatchRow;
+    }
+    throw createErr;
+  }
   return created as MatchRow;
 }
 

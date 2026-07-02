@@ -13,7 +13,7 @@ export function TextField({ label, error, style, ...rest }: TextFieldProps) {
       {label ? <Text style={styles.label}>{label}</Text> : null}
       <TextInput
         placeholderTextColor={colors.textSecondary}
-        style={[styles.input, error && styles.inputError, style]}
+        style={[styles.input, error ? styles.inputError : undefined, style]}
         {...rest}
       />
       {error ? <Text style={styles.error}>{error}</Text> : null}

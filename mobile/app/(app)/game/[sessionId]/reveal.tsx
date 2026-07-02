@@ -25,7 +25,6 @@ export default function RevealScreen() {
   const myProfileId = useAuthStore((s) => s.session?.user?.id);
 
   const [match, setMatch] = useState<MatchRow | null>(null);
-  const [opponentProfileId, setOpponentProfileId] = useState<string | null>(null);
   const [prompts, setPrompts] = useState<GamePromptResponse[]>([]);
   const [myChoice, setMyChoice] = useState<RevealChoice | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -44,13 +43,7 @@ export default function RevealScreen() {
         return;
       }
       if (!mounted) return;
-      setOpponentProfileId(opponentId);
 
-      // NOTE: per backend contract, `matches` has no client-facing INSERT
-      // RLS policy in the current migrations (only matches_select_participant
-      // exists) - this insert may be rejected until the backend adds one.
-      // Documented as a known backend gap; not fixed here per "don't touch
-      // the backend" constraint.
       const matchRow = await ensureMatchForSession(sessionId, myProfileId, opponentId).catch((e) => {
         Alert.alert("Couldn't set up the reveal", e instanceof Error ? e.message : "Please try again.");
         return null;
