@@ -170,9 +170,12 @@ export type CouponRedemptionUpdate = Partial<
   Pick<CouponRedemptionRow, "status" | "used_at">
 >;
 
-// Minimal Database shape for the supabase-js generic client. We only model
-// the tables the admin app touches; unlisted tables fall back to `any` via
-// index access if ever queried directly with `.from()`.
+// Simple table-name -> Row/Insert/Update map, used for reference typing and
+// by generic helpers (e.g. Dashboard's count-query helper) that need to
+// constrain a table name parameter to a known table. Deliberately NOT passed
+// as the `createClient<Database>` generic — see the comment in
+// `src/lib/supabase.ts` for why. Each page instead imports the specific Row
+// types below and casts query results explicitly.
 export interface Database {
   public: {
     Tables: {

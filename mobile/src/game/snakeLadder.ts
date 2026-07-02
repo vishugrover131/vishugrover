@@ -62,6 +62,11 @@ export function isPromptTile(tile: number): tile is PromptTile {
   return (PROMPT_TILES as readonly number[]).includes(tile);
 }
 
+/** Lookup by `prompt_key` (as stored in `game_prompt_responses.prompt_key`) rather than tile number. */
+export const PROMPT_DEFINITIONS_BY_KEY: Record<string, PromptDefinition> = Object.fromEntries(
+  Object.values(PROMPTS_BY_TILE).map((def) => [def.key, def])
+);
+
 /** Rolls a standard 6-sided die. Exposed as its own function so tests can stub it. */
 export function rollDice(): number {
   return Math.floor(Math.random() * 6) + 1;
