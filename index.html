@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Creative Brief Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>Creative Brief Generator</h1>
+      <p class="subtitle">Describe your idea in a few words. Get a full, ready-to-share creative brief.</p>
+    </header>
+
+    <div id="error-banner" class="error-banner" hidden role="alert">
+      <span id="error-message"></span>
+      <button id="error-dismiss" type="button" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <form id="brief-form" class="card">
+      <label for="idea" class="field-label">Your idea</label>
+      <textarea
+        id="idea"
+        name="idea"
+        rows="3"
+        placeholder="e.g. Instagram launch campaign for a new vegan bakery"
+        required
+      ></textarea>
+
+      <details class="optional-details">
+        <summary>Add details (optional)</summary>
+        <div class="optional-grid">
+          <div class="field">
+            <label for="projectName">Project / brand name</label>
+            <input type="text" id="projectName" name="projectName" placeholder="e.g. Sunrise Bakery" />
+          </div>
+          <div class="field">
+            <label for="deliverableType">Deliverable type</label>
+            <select id="deliverableType" name="deliverableType">
+              <option value="">Not specified</option>
+              <option>Social post</option>
+              <option>Social carousel</option>
+              <option>Print ad</option>
+              <option>Poster</option>
+              <option>Video / Reel</option>
+              <option>Website banner</option>
+              <option>Email</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="targetAudience">Target audience</label>
+            <input type="text" id="targetAudience" name="targetAudience" placeholder="e.g. Young professionals" />
+          </div>
+          <div class="field">
+            <label for="deadline">Deadline</label>
+            <input type="text" id="deadline" name="deadline" placeholder="e.g. 2 weeks" />
+          </div>
+          <div class="field">
+            <label for="tone">Tone preference</label>
+            <select id="tone" name="tone">
+              <option value="">Not specified</option>
+              <option>Playful</option>
+              <option>Professional</option>
+              <option>Bold</option>
+              <option>Minimal</option>
+              <option>Luxurious</option>
+              <option>Warm</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <button type="submit" id="generate-btn" class="primary-btn">Generate Brief</button>
+    </form>
+
+    <section id="result" class="card result" hidden>
+      <div class="result-header">
+        <h2 id="result-title"></h2>
+        <button type="button" id="copy-btn" class="secondary-btn">Copy to clipboard</button>
+      </div>
+      <div id="result-body" class="result-body"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

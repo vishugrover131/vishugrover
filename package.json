@@ -1,0 +1,12 @@
+{
+  "name": "creative-brief-generator",
+  "version": "1.0.0",
+  "description": "Turn a short idea into a full creative brief using Claude.",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node dev-server.js"
+  }
+}
