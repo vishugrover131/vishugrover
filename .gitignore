@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Env files
+.env
+.env.local
+*.env
+!.env.example
+
+# Expo / React Native
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/*.jks
+mobile/*.p8
+mobile/*.p12
+mobile/*.key
+mobile/*.mobileprovision
+mobile/google-services.json
+mobile/GoogleService-Info.plist
+
+# Vite / admin build
+admin/dist/
+
+# Supabase local dev
+backend/supabase/.branches
+backend/supabase/.temp
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

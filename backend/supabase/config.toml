@@ -1,0 +1,43 @@
+project_id = "playmatch"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["playmatch://"]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = false
+# Configure a real SMS provider (Twilio, MessageBird, Vonage) before going
+# to production. See docs/SETUP.md.
+# [auth.sms.twilio]
+# enabled = true
+# account_sid = ""
+# auth_token = ""
+# message_service_sid = ""
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+double_confirm_changes = false
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
